@@ -9,7 +9,7 @@ const bare = (url: string) => url.replace(/^https:\/\/(www\.)?|\/$/g, '');
 
 <Base title="Resume" description={`Resume of ${person.name}, ${person.title}.`}>
   <article class="wrap resume">
-    <p class="screen"><a class="button" href={person.resume}>Download PDF</a></p>
+    <p class="screen"><a class="button" href={person.resume}>View PDF</a></p>
     <h1>{person.name}</h1>
     <p class="title">{person.title}, {person.location}</p>
     <p class="small contact">

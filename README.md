@@ -17,7 +17,7 @@ npm run resume:pdf   # build, then regenerate the resume PDF (needs Google Chrom
 - Colors and type: `src/styles/global.css`, explained in `docs/DESIGN.md`
 - Portrait: replace `src/assets/portrait.jpg` (4:5)
 
-Run `npm run resume:pdf` after changing profile or case study text, so the PDF matches the site.
+Run `npm run resume:pdf` after changing profile or case study text, so the generated PDF at `/files/Resume_shailesh.pdf` matches the site. The Resume buttons link to a separate PDF on Google Drive, set as `person.resume` in `src/data/profile.ts`.
 
 ## Deploying
 

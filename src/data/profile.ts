@@ -4,10 +4,10 @@ export const person = {
   name: 'Shailesh Adhikari',
   title: 'Lead Machine Learning Engineer',
   location: 'Kathmandu, Nepal',
-  email: 'shailesh.adhikari98@gmail.com',
+  email: 'adk.shailesh@gmail.com',
   linkedin: 'https://www.linkedin.com/in/shailesh-adhikari/',
   github: 'https://github.com/ShaileshAdhikari',
-  resume: '/files/Resume_shailesh.pdf',
+  resume: 'https://drive.google.com/file/d/1shgYCOYNjmaqaYtWkbt_kBsuLmj0bW_r/view?usp=drivesdk',
   statement:
     'I lead teams that take computer vision and generative AI from research to production.',
   summary:
@@ -97,9 +97,10 @@ export const education = [
 
 export const certifications = [
   {
-    name: 'Microdegree in Artificial Intelligence',
+    name: 'Microdegree in Machine Learning',
     org: 'Fusemachines',
     period: 'July 2022',
+    url: 'https://drive.google.com/file/d/1_8nOtxZlrmZf2XhE-BZ9qkByb2uAI73Q/view?usp=drivesdk',
   },
   {
     name: 'Data, Data, Everywhere',

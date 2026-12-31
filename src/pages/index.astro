@@ -20,7 +20,7 @@ const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.
         <h1>{person.statement}</h1>
         <p class="summary">{person.summary}</p>
         <p class="actions">
-          <a class="button" href={person.resume}>Download resume (PDF)</a>
+          <a class="button" href={person.resume}>View resume (PDF)</a>
           <a href={`mailto:${person.email}`}>Email me</a>
         </p>
       </div>

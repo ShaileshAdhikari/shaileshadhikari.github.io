@@ -26,7 +26,7 @@ Read before changing anything (`PLAN.md`, `RESUME.md` and `CASE_STUDY_QUESTIONS.
 - Do not edit `docs/RESUME.md` unless asked. Correct its typos in site copy only.
 - No client logos, screenshots or confidential detail without the user's permission.
 - Write in plain first person, American spelling. No hype words, no filler.
-- After changing `profile.ts` or a case study, run `npm run resume:pdf` so the PDF matches.
+- After changing `profile.ts` or a case study, run `npm run resume:pdf` so the generated PDF matches. The Resume buttons link to the owner's own PDF on Google Drive (`person.resume` in `profile.ts`); remind them to update it if facts change.
 
 ## Design rules
 
