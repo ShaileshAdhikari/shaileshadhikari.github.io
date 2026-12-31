@@ -1,0 +1,110 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import RoleItem from '../components/RoleItem.astro';
+import ToolMap from '../components/ToolMap.astro';
+import WorkRow from '../components/WorkRow.astro';
+import portrait from '../assets/portrait.jpg';
+import { certifications, education, person, roles, skills, teaching } from '../data/profile';
+
+const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<Base>
+  <section class="intro">
+    <div class="backdrop"><ToolMap decorative /></div>
+    <div class="wrap">
+      <div class="words">
+        <p class="role">{person.title}, {person.location.split(',')[0]}</p>
+        <h1>{person.statement}</h1>
+        <p class="summary">{person.summary}</p>
+        <p class="actions">
+          <a class="button" href={person.resume}>Download resume (PDF)</a>
+          <a href={`mailto:${person.email}`}>Email me</a>
+        </p>
+      </div>
+      <Image class="portrait" src={portrait} alt="Shailesh Adhikari beside a carved wooden temple pillar" widths={[320, 480, 720, 960]} sizes="(min-width: 800px) 340px, 240px" loading="eager" fetchpriority="high" />
+    </div>
+  </section>
+
+  <section class="section wrap" id="work">
+    <h2>Selected work</h2>
+    <ul class="plain rows">{work.map((entry) => <WorkRow entry={entry} />)}</ul>
+  </section>
+
+  <section class="section wrap split" id="experience">
+    <h2>Experience</h2>
+    <ul class="plain stack">{roles.map((role) => <RoleItem role={role} />)}</ul>
+  </section>
+
+  <section class="section band" id="toolkit">
+    <div class="wrap">
+      <h2>Toolkit</h2>
+      <div class="map-holder">
+        <p class="soft">What each project was built with.</p>
+        <ToolMap />
+      </div>
+      <dl>
+        {skills.map((s) => <div><dt>{s.group}</dt><dd class="soft">{s.items.join(', ')}</dd></div>)}
+      </dl>
+    </div>
+  </section>
+
+  <section class="section wrap split" id="teaching">
+    <h2>Teaching</h2>
+    <ul class="plain"><RoleItem role={teaching} /></ul>
+  </section>
+
+  <section class="section wrap split" id="education">
+    <h2>Education and certifications</h2>
+    <ul class="plain list">
+      {[...education, ...certifications].map((item) => (
+        <li>
+          <p class="item">{'url' in item && item.url ? <a href={item.url}>{item.name}</a> : item.name}</p>
+          <p class="small soft">{item.org}, {item.period}{'note' in item && item.note ? `. ${item.note}` : ''}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="section wrap split" id="contact">
+    <h2>Contact</h2>
+    <div>
+      <p>The best way to reach me is by email.</p>
+      <p class="email"><a href={`mailto:${person.email}`}>{person.email}</a></p>
+      <p><a href={person.linkedin}>LinkedIn</a> or <a href={person.github}>GitHub</a> work too.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .intro { position: relative; overflow: hidden; padding-block: clamp(2rem, 5vw, 4.5rem) calc(var(--section) / 2); }
+  .intro .wrap { position: relative; display: grid; gap: 2.5rem; }
+  .backdrop { position: absolute; inset: 0; mask-image: linear-gradient(to bottom, transparent 60%, #000 85%); }
+  .role { font-weight: 500; color: var(--accent-ink); }
+  .intro h1 { margin-top: 0.75rem; }
+  .summary { margin-top: 1.25rem; max-width: 52ch; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: 2rem; }
+  .portrait { width: 240px; border-radius: 20px; }
+
+  .rows { margin-top: 2rem; }
+  .stack > :global(li + li) { margin-top: 2.75rem; }
+  .split > h2 { margin-bottom: 1.5rem; }
+  .band { background: var(--surface); padding-block: calc(var(--section) * 0.65); margin-block: calc(var(--section) / 2); }
+  .map-holder { display: none; }
+  dl { display: grid; gap: 1.25rem 2.5rem; margin-top: 1.75rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
+  dt { font-weight: 600; }
+  .list li + li { margin-top: 1.25rem; }
+  .item { font-weight: 500; }
+  .email { font-size: clamp(1.15rem, 0.6rem + 2.6vw, 2.1rem); font-weight: 600; margin-block: 0.75rem; overflow-wrap: anywhere; line-height: 1.3; }
+
+  @media (min-width: 800px) {
+    .intro .wrap { grid-template-columns: minmax(0, 1fr) minmax(240px, 340px); gap: 4rem; align-items: center; }
+    .backdrop { mask-image: linear-gradient(to right, transparent 48%, #000 75%); }
+    .portrait { width: 100%; }
+    .map-holder { display: block; margin-top: 0.5rem; }
+    .map-holder :global(svg) { max-width: 860px; margin-top: 2rem; }
+    dl { margin-top: 3rem; grid-template-columns: repeat(3, 1fr); }
+  }
+</style>

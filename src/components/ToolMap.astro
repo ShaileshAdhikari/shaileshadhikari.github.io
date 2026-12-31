@@ -1,0 +1,84 @@
+---
+// Draws project-to-tool links from the case study `tools` lists.
+import { getCollection } from 'astro:content';
+
+interface Props {
+  decorative?: boolean;
+}
+const { decorative = false } = Astro.props;
+
+const projects = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
+const tools = [...new Set(projects.flatMap((p) => p.data.tools))];
+
+const row = 30;
+const width = 700;
+const height = tools.length * row;
+const left = 170;
+const right = 510;
+const toolY = (tool: string) => tools.indexOf(tool) * row + row / 2;
+const projectY = (i: number) => (height / projects.length) * (i + 0.5);
+
+const edges = projects.flatMap((p, i) =>
+  p.data.tools.map((tool) => {
+    const [y1, y2, mid] = [projectY(i), toolY(tool), (left + right) / 2];
+    return { project: p.id, tool, d: `M${left} ${y1}C${mid} ${y1} ${mid} ${y2} ${right} ${y2}` };
+  }),
+);
+---
+
+<svg
+  class:list={['map', { decorative }]}
+  viewBox={decorative ? `${left} 0 ${right - left} ${height}` : `0 0 ${width} ${height}`}
+  preserveAspectRatio={decorative ? 'none' : undefined}
+  aria-hidden={decorative ? 'true' : undefined}
+  role={decorative ? undefined : 'group'}
+  aria-label={decorative ? undefined : 'Projects and the tools used in each'}
+>
+  {edges.map((e) => <path d={e.d} data-project={e.project} vector-effect="non-scaling-stroke" />)}
+  {!decorative && tools.map((tool) => (
+    <g class="tool" data-projects={projects.filter((p) => p.data.tools.includes(tool)).map((p) => p.id).join(' ')}>
+      <circle cx={right} cy={toolY(tool)} r="4" />
+      <text x={right + 16} y={toolY(tool)} dominant-baseline="central">{tool}</text>
+    </g>
+  ))}
+  {!decorative && projects.map((p, i) => (
+    <a href={`/work/${p.id}/`} class="project" data-project={p.id} aria-label={`${p.data.title}: ${p.data.tools.join(', ')}`}>
+      <rect x="0" y={projectY(i) - 22} width={left + 10} height="44" fill="transparent" />
+      <circle cx={left} cy={projectY(i)} r="7" />
+      <text x={left - 18} y={projectY(i)} text-anchor="end" dominant-baseline="central">{p.data.title}</text>
+    </a>
+  ))}
+</svg>
+
+<style>
+  .map { display: block; width: 100%; height: auto; overflow: visible; }
+  path { fill: none; stroke: var(--accent); stroke-width: 1.25; opacity: 0.45; transition: opacity var(--ease); }
+  circle { fill: var(--accent); }
+  text { fill: var(--ink); font-size: 16px; }
+  .project text { font-weight: 600; }
+  .project:hover text { fill: var(--accent-ink); }
+  .tool { transition: opacity var(--ease); }
+  .map.active path { opacity: 0.1; }
+  .map.active path.on { opacity: 1; }
+  .map.active .tool:not(.on) { opacity: 0.4; }
+  .decorative { height: 100%; overflow: hidden; }
+  .decorative path { opacity: 0.28; }
+</style>
+
+<script>
+  document.querySelectorAll<SVGSVGElement>('.map:not(.decorative)').forEach((map) => {
+    const show = (id?: string) => {
+      map.classList.toggle('active', Boolean(id));
+      map.querySelectorAll<SVGPathElement>('path').forEach((p) =>
+        p.classList.toggle('on', p.dataset.project === id));
+      map.querySelectorAll<SVGGElement>('.tool').forEach((t) =>
+        t.classList.toggle('on', Boolean(id && t.dataset.projects?.split(' ').includes(id))));
+    };
+    map.querySelectorAll<SVGAElement>('.project').forEach((p) => {
+      p.addEventListener('pointerenter', () => show(p.dataset.project));
+      p.addEventListener('pointerleave', () => show());
+      p.addEventListener('focus', () => show(p.dataset.project));
+      p.addEventListener('blur', () => show());
+    });
+  });
+</script>

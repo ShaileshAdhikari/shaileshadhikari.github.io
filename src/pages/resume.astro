@@ -1,0 +1,89 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { certifications, education, person, roles, skills, teaching } from '../data/profile';
+
+const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
+const bare = (url: string) => url.replace(/^https:\/\/(www\.)?|\/$/g, '');
+---
+
+<Base title="Resume" description={`Resume of ${person.name}, ${person.title}.`}>
+  <article class="wrap resume">
+    <p class="screen"><a class="button" href={person.resume}>Download PDF</a></p>
+    <h1>{person.name}</h1>
+    <p class="title">{person.title}, {person.location}</p>
+    <p class="small contact">
+      <a href={`mailto:${person.email}`}>{person.email}</a>
+      <a href={person.linkedin}>{bare(person.linkedin)}</a>
+      <a href={person.github}>{bare(person.github)}</a>
+    </p>
+    <p class="summary">{person.statement} {person.summary}</p>
+
+    <h2>Experience</h2>
+    {roles.map((role) => (
+      <section>
+        <div class="line"><h3>{role.title}, {role.org}</h3><span class="small soft">{role.period}</span></div>
+        <p class="small soft">{role.place}</p>
+        <ul>
+          {role.points.map((p) => <li>{p}</li>)}
+          {work.filter((w) => w.data.org === role.org).map((w) => (
+            <li><strong>{w.data.title}</strong>: {w.data.summary} <span class="soft">{w.data.tools.join(', ')}.</span></li>
+          ))}
+        </ul>
+      </section>
+    ))}
+
+    <h2>Teaching</h2>
+    <section>
+      <div class="line"><h3>{teaching.title}, {teaching.org}</h3><span class="small soft">{teaching.period}</span></div>
+      <ul>{teaching.points.map((p) => <li>{p}</li>)}</ul>
+    </section>
+
+    <h2>Skills</h2>
+    <dl>{skills.map((s) => <div><dt>{s.group}</dt><dd>{s.items.join(', ')}</dd></div>)}</dl>
+
+    <h2>Education</h2>
+    {education.map((e) => (
+      <div class="line"><p><strong>{e.name}</strong>, {e.org}{e.note ? `, ${e.note}` : ''}</p><span class="small soft">{e.period}</span></div>
+    ))}
+
+    <h2>Certifications</h2>
+    {certifications.map((c) => (
+      <div class="line"><p><strong>{c.name}</strong>, {c.org}</p><span class="small soft">{c.period}</span></div>
+    ))}
+  </article>
+</Base>
+
+<style>
+  .resume { max-width: 54rem; padding-block: 1.5rem 0; }
+  .screen { margin-bottom: 2.5rem; }
+  h1 { font-size: var(--title); }
+  h2 { font-size: 1.25rem; color: var(--accent-ink); margin-top: 2.25rem; padding-bottom: 0.35rem; border-bottom: 1px solid var(--line); }
+  h3 { font-size: 1.0625rem; }
+  p, ul { max-width: none; }
+  strong, dt { font-weight: 600; }
+  .contact { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-top: 0.35rem; }
+  .summary { margin-top: 1rem; }
+  section { margin-top: 1.1rem; }
+  ul { padding-left: 1.1rem; margin-top: 0.35rem; }
+  .line { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 1.5rem; margin-top: 0.5rem; }
+  section .line { margin-top: 0; }
+  dl { margin-top: 0.6rem; }
+  dl div { display: grid; grid-template-columns: 9.5rem 1fr; gap: 1rem; }
+
+  @page { size: A4; margin: 12mm 15mm; }
+  @media print {
+    :global(html) { font-size: 9pt; }
+    :global(body) { background: none; font-size: 9pt; line-height: 1.4; }
+    .resume { padding: 0; max-width: none; }
+    .screen { display: none; }
+    a { color: inherit; text-decoration: none; }
+    h1 { font-size: 20pt; }
+    h2 { font-size: 11.5pt; margin-top: 0.95rem; break-after: avoid; }
+    h3 { font-size: 10.5pt; }
+    section, .line { break-inside: avoid; }
+    section { margin-top: 0.7rem; }
+    .small { font-size: 8.5pt; }
+    .line { margin-top: 0.3rem; }
+  }
+</style>

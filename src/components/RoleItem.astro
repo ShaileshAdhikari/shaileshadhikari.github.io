@@ -1,0 +1,18 @@
+---
+import type { Role } from '../data/profile';
+interface Props { role: Role }
+const { role } = Astro.props;
+---
+
+<li>
+  <h3>{role.title}</h3>
+  <p>{role.url ? <a href={role.url}>{role.org}</a> : role.org}</p>
+  <p class="small soft">{role.period}. {role.place}</p>
+  <ul>{role.points.map((point) => <li>{point}</li>)}</ul>
+</li>
+
+<style>
+  li + li { margin-top: 0.4rem; }
+  ul { list-style: disc; margin-top: 0.75rem; padding-left: 1.1rem; max-width: 65ch; }
+  ul li::marker { color: var(--accent); }
+</style>
