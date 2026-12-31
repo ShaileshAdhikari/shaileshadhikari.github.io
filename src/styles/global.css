@@ -62,6 +62,8 @@ a:hover { color: var(--ink); }
 }
 .button:hover { background: var(--ink); color: var(--bg); }
 
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
 .skip { position: absolute; left: -999px; }
 .skip:focus { left: 1rem; top: 1rem; z-index: 2; padding: 0.5rem 1rem; background: var(--bg); }
 

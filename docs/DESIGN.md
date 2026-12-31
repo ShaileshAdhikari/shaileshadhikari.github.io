@@ -46,6 +46,10 @@ The old site's stock node-network picture, redrawn from real data: four projects
 - **Toolkit**: readable version. Hovering or focusing a project highlights its tools.
 - **Below 800 px**: hidden; the grouped skills list carries the same information.
 
+## Links
+
+The resume PDF and certificates open in a new tab through `NewTabLink.astro`, which also tells screen readers. All other links open in the same tab.
+
 ## Motion
 
 Only hover and focus feedback, 200 ms. No scroll animations. Turned off when the visitor prefers reduced motion.

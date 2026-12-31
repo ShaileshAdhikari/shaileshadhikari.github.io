@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import NewTabLink from '../components/NewTabLink.astro';
 import RoleItem from '../components/RoleItem.astro';
 import ToolMap from '../components/ToolMap.astro';
 import WorkRow from '../components/WorkRow.astro';
@@ -20,7 +21,7 @@ const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.
         <h1>{person.statement}</h1>
         <p class="summary">{person.summary}</p>
         <p class="actions">
-          <a class="button" href={person.resume}>View resume (PDF)</a>
+          <NewTabLink class="button" href={person.resume}>View resume (PDF)</NewTabLink>
           <a href={`mailto:${person.email}`}>Email me</a>
         </p>
       </div>
@@ -61,7 +62,7 @@ const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.
     <ul class="plain list">
       {[...education, ...certifications].map((item) => (
         <li>
-          <p class="item">{'url' in item && item.url ? <a href={item.url}>{item.name}</a> : item.name}</p>
+          <p class="item">{'url' in item && item.url ? <NewTabLink href={item.url}>{item.name}</NewTabLink> : item.name}</p>
           <p class="small soft">{item.org}, {item.period}{'note' in item && item.note ? `. ${item.note}` : ''}</p>
         </li>
       ))}
