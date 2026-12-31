@@ -33,13 +33,14 @@ Read before changing anything (`PLAN.md`, `RESUME.md` and `CASE_STUDY_QUESTIONS.
 - Soft and subtle. Use the variables in `global.css`; no hard-coded colours in components.
 - Small text and links use `--accent-ink`, never `--accent`, which is too light to read at small sizes.
 - One typeface (Figtree), light theme only.
-- Motion is limited to hover and focus feedback, and must respect `prefers-reduced-motion`.
+- Motion is limited to hover and focus feedback plus the portrait slideshow and the "Email me" plane, and must respect `prefers-reduced-motion`.
 - Everything works by keyboard and at 375 px wide.
 
 ## Technical rules
 
 - Astro and plain CSS. Ask before adding a UI framework, CSS library or client-side dependency.
 - Keep client JavaScript minimal; pages must be readable without it.
+- Never commit original photos: they can hold GPS data. Publish only the crops in `src/assets/portraits/`, made by `scripts/crop-portraits.mjs`.
 - `reference/` is the old site: git-ignored and never published.
 
 ## Workflow

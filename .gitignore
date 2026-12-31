@@ -6,6 +6,8 @@ dist/
 
 # Old site, kept locally only
 reference/
+# Original photos (may hold GPS data); only the crops in src/assets/portraits/ are published
+src/assets/*.jpg
 # Working notes, kept locally only
 docs/PLAN.md
 docs/CASE_STUDY_QUESTIONS.md

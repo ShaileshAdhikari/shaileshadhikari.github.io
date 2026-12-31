@@ -52,11 +52,16 @@ The resume PDF and certificates open in a new tab through `NewTabLink.astro`, wh
 
 ## Motion
 
-Only hover and focus feedback, 200 ms. No scroll animations. Turned off when the visitor prefers reduced motion.
+Hover and focus feedback, 200 ms, the portrait slideshow, and the paper plane beside "Email me" (two small nudges on load, then it flies off and returns on hover or focus). No scroll animations. Turned off when the visitor prefers reduced motion.
 
-## Photo
+## Photos
 
-`reference/images/image_2.jpg`, cropped from the top left to 1520x1900 so passers-by are out of frame. No retouching. Saved as `src/assets/portrait.jpg` and resized by Astro.
+Five portraits in the intro, shown as a slideshow (`Portraits.astro`): a soft 1.2 s crossfade every 5 s.
+
+- Starts with the temple photo. Dots pick a photo; a button pauses and plays. Hovering also pauses.
+- With reduced motion it starts paused and changes instantly. Without JavaScript the first photo shows.
+- All crops are 4:5 with the face in the upper half and passers-by out of frame. No retouching.
+- Originals stay on the owner's machine; the published crops carry no metadata.
 
 ## Pages
 

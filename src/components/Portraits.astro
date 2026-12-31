@@ -1,0 +1,105 @@
+---
+import { Image } from 'astro:assets';
+import temple from '../assets/portraits/1-temple.jpg';
+import suit from '../assets/portraits/2-suit.jpg';
+import pond from '../assets/portraits/3-pond.jpg';
+import hillside from '../assets/portraits/4-hillside.jpg';
+import sky from '../assets/portraits/5-sky.jpg';
+
+const photos = [
+  { src: temple, alt: 'Shailesh Adhikari beside a carved wooden temple pillar' },
+  { src: suit, alt: 'Shailesh Adhikari outdoors in a dark suit and tie' },
+  { src: pond, alt: 'Shailesh Adhikari smiling beside a wide pond' },
+  { src: hillside, alt: 'Shailesh Adhikari on a terrace above a valley city' },
+  { src: sky, alt: 'Shailesh Adhikari in sunglasses, arms crossed, looking to the side' },
+];
+---
+
+<div class="portraits" role="group" aria-roledescription="slideshow" aria-label="Photos of Shailesh Adhikari">
+  <div class="frame">
+    {photos.map((photo, i) => (
+      <Image
+        class:list={['photo', { active: i === 0 }]}
+        src={photo.src}
+        alt={photo.alt}
+        aria-hidden={i === 0 ? undefined : 'true'}
+        widths={[320, 480, 720]}
+        sizes="(min-width: 800px) 340px, 240px"
+        loading={i === 0 ? 'eager' : 'lazy'}
+        fetchpriority={i === 0 ? 'high' : 'low'}
+      />
+    ))}
+  </div>
+  <div class="controls" hidden>
+    <button class="toggle" type="button" aria-label="Pause slideshow">
+      <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+        <path class="pause" d="M4 2h3v12H4zM9 2h3v12H9z" />
+        <path class="play" d="M4 2l9 6-9 6z" />
+      </svg>
+    </button>
+    {photos.map((_, i) => (
+      <button class="dot" type="button" aria-label={`Show photo ${i + 1} of ${photos.length}`} aria-current={i === 0 ? 'true' : undefined} />
+    ))}
+  </div>
+</div>
+
+<style>
+  .portraits { width: 240px; }
+  .frame { position: relative; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 20px; background: var(--surface); }
+  .photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
+  .photo.previous { opacity: 1; }
+  .photo.active { opacity: 1; z-index: 1; transition: opacity 1200ms ease; }
+  .controls { display: flex; align-items: center; margin-top: 0.75rem; }
+  .controls[hidden] { display: none; }
+  button { display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; background: none; color: var(--accent-ink); cursor: pointer; }
+  .toggle { margin: 0 0.25rem 0 -7px; }
+  svg { fill: currentColor; }
+  .play, .paused .pause { display: none; }
+  .paused .play { display: inline; }
+  .dot::before { content: ''; width: 9px; height: 9px; border: 1.5px solid var(--accent-ink); border-radius: 50%; transition: background-color var(--ease); }
+  .dot:hover::before, .dot[aria-current]::before { background: var(--accent-ink); }
+  @media (min-width: 800px) { .portraits { width: 100%; } }
+</style>
+
+<script>
+  const interval = 5000;
+
+  document.querySelectorAll<HTMLElement>('.portraits').forEach((root) => {
+    const photos = [...root.querySelectorAll<HTMLImageElement>('.photo')];
+    const dots = [...root.querySelectorAll<HTMLButtonElement>('.dot')];
+    const toggle = root.querySelector<HTMLButtonElement>('.toggle')!;
+    const frame = root.querySelector<HTMLElement>('.frame')!;
+    let current = 0;
+    let hovering = false;
+    let paused = false;
+
+    const show = (next: number) => {
+      if (next === current) return;
+      photos.forEach((photo, i) => {
+        photo.classList.toggle('previous', i === current);
+        photo.classList.toggle('active', i === next);
+        photo.toggleAttribute('aria-hidden', false);
+        if (i !== next) photo.setAttribute('aria-hidden', 'true');
+      });
+      dots.forEach((dot, i) => (i === next ? dot.setAttribute('aria-current', 'true') : dot.removeAttribute('aria-current')));
+      current = next;
+    };
+    const setPaused = (value: boolean) => {
+      paused = value;
+      root.classList.toggle('paused', value);
+      toggle.setAttribute('aria-label', value ? 'Play slideshow' : 'Pause slideshow');
+    };
+
+    dots.forEach((dot, i) => dot.addEventListener('click', () => { setPaused(true); show(i); }));
+    toggle.addEventListener('click', () => setPaused(!paused));
+    frame.addEventListener('pointerenter', (e) => { hovering = e.pointerType === 'mouse'; });
+    frame.addEventListener('pointerleave', () => { hovering = false; });
+
+    setPaused(matchMedia('(prefers-reduced-motion: reduce)').matches);
+    root.querySelector<HTMLElement>('.controls')!.hidden = false;
+    setInterval(() => {
+      const next = (current + 1) % photos.length;
+      if (!paused && !hovering && !document.hidden && photos[next].complete) show(next);
+    }, interval);
+  });
+</script>
