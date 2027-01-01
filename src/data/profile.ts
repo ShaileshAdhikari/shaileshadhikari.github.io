@@ -17,6 +17,7 @@ export const person = {
 export interface Role {
   org: string;
   url?: string;
+  courseUrl?: string;
   title: string;
   period: string;
   place: string;
@@ -62,6 +63,7 @@ export const roles: Role[] = [
 export const teaching = {
   org: 'Skill Shikshya',
   url: 'https://skillshikshya.com/',
+  courseUrl: 'https://skillshikshya.com/courses/data-science-machine-learning-course-in-nepal',
   title: 'Data Science and Machine Learning Instructor',
   period: 'Mar 2023 to present',
   place: 'Kathmandu, Nepal',

@@ -6,7 +6,7 @@ const { role } = Astro.props;
 
 <li>
   <h3>{role.title}</h3>
-  <p>{role.url ? <a href={role.url}>{role.org}</a> : role.org}</p>
+  <p>{role.url ? <a href={role.url}>{role.org}</a> : role.org}{role.courseUrl && <> (<a href={role.courseUrl}>course page</a>)</>}</p>
   <p class="small soft">{role.period}. {role.place}</p>
   <ul>{role.points.map((point) => <li>{point}</li>)}</ul>
 </li>

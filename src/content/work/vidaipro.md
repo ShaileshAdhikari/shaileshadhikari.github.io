@@ -1,17 +1,18 @@
 ---
-title: VidayoPro
+title: VidAIPro
 subject: Text to video for education
 summary: Generative AI that turns text into narrated teaching videos using templates.
 role: Lead Machine Learning Engineer
 org: Olive Group
 period: Sept 2023 to present
 tools: [Python, PyTorch, Transformers, Text-to-speech, AWS, Azure]
+url: https://olivefortraining.ie/vidaipro/
 order: 2
 ---
 
 ## Context
 
-VidayoPro creates video for education material. It starts from text and uses template-based generative AI to assemble the finished piece.
+VidAIPro creates video for education material. It starts from text and uses template-based generative AI to assemble the finished piece.
 
 ## My role
 
