@@ -26,7 +26,10 @@ Pushing to `main` deploys to GitHub Pages through `.github/workflows/deploy.yml`
 One-time setup:
 
 1. Settings > Pages: set the source to GitHub Actions, then the custom domain to `shaileshadhikari.com.np`.
-2. DNS: A records for `@` to `185.199.108.153`, `185.199.109.153`, `185.199.110.153` and `185.199.111.153`; CNAME for `www` to `shaileshadhikari.github.io`. In Cloudflare, use "DNS only".
-3. Once the certificate is ready, turn on Enforce HTTPS.
+2. Cloudflare DNS: A records for `@` to `185.199.108.153`, `185.199.109.153`, `185.199.110.153` and `185.199.111.153`; CNAME for `www` to `shaileshadhikari.github.io`. Keep them "Proxied", because Cloudflare provides the HTTPS certificate.
+3. Cloudflare settings:
+   - SSL/TLS encryption mode: Full. Don't use Full (strict) unless GitHub has issued its own certificate for the domain, or the site stops loading.
+   - Always Use HTTPS: on. GitHub's "Enforce HTTPS" isn't needed.
+   - Email Address Obfuscation: off. It rewrites the email links, which then don't work without JavaScript.
 
 The domain is also set in `astro.config.mjs` and `public/CNAME`.
